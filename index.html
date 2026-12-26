@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>별내자이 더 스타 이그제큐티브</title>
-<meta name="description" content="방문예약 · 분양문의 010-5806-9906">
+<meta name="description" content="분양문의 010-5806-9906">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://sook23525-hub.github.io/byeollae-xi-kwon/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="별내자이 더 스타 이그제큐티브">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="별내자이 더 스타 이그제큐티브">
-<meta property="og:description" content="방문예약 · 분양문의 010-5806-9906">
+<meta property="og:description" content="분양문의 010-5806-9906">
 <meta property="og:url" content="https://sook23525-hub.github.io/byeollae-xi-kwon/">
 <meta property="og:image" content="https://sook23525-hub.github.io/byeollae-xi-kwon/assets/hero.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="별내자이 더 스타 이그제큐티브 010-5806-9906">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="별내자이 더 스타 이그제큐티브">
-<meta name="twitter:description" content="방문예약 · 분양문의 010-5806-9906">
+<meta name="twitter:description" content="분양문의 010-5806-9906">
 <meta name="twitter:image" content="https://sook23525-hub.github.io/byeollae-xi-kwon/assets/hero.jpg">
 <style>
   :root {
@@ -72,142 +72,57 @@
     cursor: zoom-in;
   }
 
-  /* ── 우측 하단 고정 문의 배지 + 펼침 메뉴 (직접연결 · 방문예약) ── */
-  .fab-inquiry-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 998;
-    background: rgba(0, 0, 0, 0.22);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.22s ease;
-  }
-
-  .fab-inquiry-backdrop.show {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .fab-inquiry-wrap {
+  /* ── 우측 하단 고정 '전화' 직접연결 버튼 ── */
+  .fab-call {
     position: fixed;
     right: 16px;
     bottom: calc(20px + env(safe-area-inset-bottom));
     z-index: 999;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
-    pointer-events: none;
-  }
-
-  .fab-inquiry-menu {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(12px);
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
-  }
-
-  .fab-inquiry-wrap.open .fab-inquiry-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    pointer-events: auto;
-    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
-  }
-
-  .fab-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 0 20px;
-    border-radius: 999px;
-    border: 2px solid #FFFFFF;
-    color: #FFFFFF;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    white-space: nowrap;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26), 0 2px 5px rgba(0, 0, 0, 0.18);
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-tap-highlight-color: transparent;
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
-  }
-
-  .fab-pill svg {
-    display: block;
-    flex: none;
-  }
-
-  .fab-pill:active {
-    transform: scale(0.96);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
-  }
-
-  .fab-pill:focus-visible {
-    outline: 3px solid rgba(26, 29, 33, 0.35);
-    outline-offset: 2px;
-  }
-
-  .fab-pill-call {
-    background: #1A1D21;
-  }
-
-  .fab-pill-visit {
-    background: #A10D01;
-  }
-
-  .fab-inquiry {
-    pointer-events: auto;
     width: 64px;
     height: 64px;
     padding: 0;
-    margin: 0;
     border-radius: 50%;
     background: linear-gradient(180deg, #D91E12 0%, #C6160A 48%, #B81105 100%);
     border: 2px solid #FFFFFF;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     color: #FFFFFF;
-    font-family: inherit;
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1;
+    text-decoration: none;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-align: center;
-    cursor: pointer;
-    appearance: none;
-    -webkit-appearance: none;
+    gap: 1px;
+    line-height: 1;
     user-select: none;
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
     transition: transform 0.12s ease, box-shadow 0.12s ease;
   }
 
-  .fab-inquiry:active {
+  .fab-call svg {
+    display: block;
+    flex: none;
+  }
+
+  .fab-call span {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .fab-call:active {
     transform: scale(0.93);
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
   }
 
-  .fab-inquiry:focus-visible {
+  .fab-call:focus-visible {
     outline: 3px solid rgba(198, 22, 10, 0.45);
     outline-offset: 2px;
   }
 
   /* 데스크톱: 600px 컬럼 바로 바깥 우측 가장자리에 붙임 */
   @media (min-width: 780px) {
-    .fab-inquiry-wrap {
+    .fab-call {
       right: calc(50% - 372px);
     }
   }
@@ -285,27 +200,13 @@
 </head>
 <body>
 
-<!-- 우측 하단 고정 문의 배지: 탭하면 직접연결 · 방문예약 메뉴가 펼쳐짐 -->
-<div class="fab-inquiry-backdrop" id="fabBackdrop" aria-hidden="true"></div>
-<div class="fab-inquiry-wrap" id="fabInquiry">
-  <div class="fab-inquiry-menu" id="fabInquiryMenu" aria-label="문의 방법">
-    <a class="fab-pill fab-pill-call" href="tel:010-5806-9906" aria-label="직접연결 전화 010-5806-9906">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
-      </svg>
-      <span>직접연결</span>
-    </a>
-    <a class="fab-pill fab-pill-visit" href="https://docs.google.com/forms/d/e/1FAIpQLSf8-YLGOC4yTrGqMaqp_aWNIJHlM1EJbhrr8i6ZYgxnQEd26A/viewform" target="_blank" rel="noopener" aria-label="방문예약 신청">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="5" width="18" height="16" rx="2.5"/>
-        <path d="M3 10h18M8 3v4M16 3v4"/>
-        <path d="M9 15.2l2 2 4-4.2"/>
-      </svg>
-      <span>방문예약</span>
-    </a>
-  </div>
-  <button class="fab-inquiry" id="fabInquiryBtn" type="button" aria-label="문의 메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="fabInquiryMenu">문의</button>
-</div>
+<!-- 우측 하단 고정 '전화' 직접연결 버튼: 누르면 곧바로 010-5806-9906 전화 연결 -->
+<a class="fab-call" href="tel:010-5806-9906" aria-label="권오경 팀장 직접 전화 연결 010-5806-9906">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
+  </svg>
+  <span>전화</span>
+</a>
 
 <main>
   <img class="zoomable" src="assets/hero.jpg" width="1200" height="675" alt="" fetchpriority="high" decoding="async">
@@ -400,37 +301,6 @@
     if (e.key === 'Escape' && !lb.hidden) closeLightbox();
   });
 
-  /* 문의 배지: 탭하면 직접연결 · 방문예약 펼침, 재탭 · 바깥 클릭 · Esc로 닫힘 */
-  var fabWrap = document.getElementById('fabInquiry');
-  var fabBtn = document.getElementById('fabInquiryBtn');
-  var fabBackdrop = document.getElementById('fabBackdrop');
-  var fabPills = fabWrap.querySelectorAll('.fab-pill');
-
-  function setInquiryOpen(open) {
-    fabWrap.classList.toggle('open', open);
-    fabBackdrop.classList.toggle('show', open);
-    fabBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    fabBtn.setAttribute('aria-label', open ? '문의 메뉴 닫기' : '문의 메뉴 열기');
-  }
-
-  fabBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    setInquiryOpen(!fabWrap.classList.contains('open'));
-  });
-
-  fabBackdrop.addEventListener('click', function () {
-    setInquiryOpen(false);
-  });
-
-  for (var j = 0; j < fabPills.length; j++) {
-    fabPills[j].addEventListener('click', function () {
-      setInquiryOpen(false);
-    });
-  }
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && fabWrap.classList.contains('open')) setInquiryOpen(false);
-  });
 })();
 </script>
 </body>
