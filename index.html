@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>별내자이 더 스타 이그제큐티브</title>
+<meta name="description" content="방문예약 · 분양문의 010-5806-9906">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://sook23525-hub.github.io/byeollae-xi-kwon/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="별내자이 더 스타 이그제큐티브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="별내자이 더 스타 이그제큐티브">
+<meta property="og:description" content="방문예약 · 분양문의 010-5806-9906">
+<meta property="og:url" content="https://sook23525-hub.github.io/byeollae-xi-kwon/">
+<meta property="og:image" content="https://sook23525-hub.github.io/byeollae-xi-kwon/assets/hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="별내자이 더 스타 이그제큐티브 010-5806-9906">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="별내자이 더 스타 이그제큐티브">
+<meta name="twitter:description" content="방문예약 · 분양문의 010-5806-9906">
+<meta name="twitter:image" content="https://sook23525-hub.github.io/byeollae-xi-kwon/assets/hero.jpg">
+<style>
+  :root {
+    --ink: #1A1D21;
+    --red: #A10D01;
+    --gray-deep: #3B424C;
+    --line: #ECEDEF;
+    --gap: 6px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html {
+    background: #FFFFFF;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  body {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── 이미지 1열 컬럼 (본문 글씨 0건) ── */
+  main {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 0 28px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    background: #FFFFFF;
+  }
+
+  main img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  main img.zoomable {
+    cursor: zoom-in;
+  }
+
+  /* ── 우측 하단 고정 문의 배지 + 펼침 메뉴 (직접연결 · 방문예약) ── */
+  .fab-inquiry-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 998;
+    background: rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+
+  .fab-inquiry-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .fab-inquiry-wrap {
+    position: fixed;
+    right: 16px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .fab-inquiry-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+
+  .fab-inquiry-wrap.open .fab-inquiry-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+  }
+
+  .fab-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 2px solid #FFFFFF;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26), 0 2px 5px rgba(0, 0, 0, 0.18);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .fab-pill svg {
+    display: block;
+    flex: none;
+  }
+
+  .fab-pill:active {
+    transform: scale(0.96);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+  }
+
+  .fab-pill:focus-visible {
+    outline: 3px solid rgba(26, 29, 33, 0.35);
+    outline-offset: 2px;
+  }
+
+  .fab-pill-call {
+    background: #1A1D21;
+  }
+
+  .fab-pill-visit {
+    background: #A10D01;
+  }
+
+  .fab-inquiry {
+    pointer-events: auto;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #D91E12 0%, #C6160A 48%, #B81105 100%);
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .fab-inquiry:active {
+    transform: scale(0.93);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.26);
+  }
+
+  .fab-inquiry:focus-visible {
+    outline: 3px solid rgba(198, 22, 10, 0.45);
+    outline-offset: 2px;
+  }
+
+  /* 데스크톱: 600px 컬럼 바로 바깥 우측 가장자리에 붙임 */
+  @media (min-width: 780px) {
+    .fab-inquiry-wrap {
+      right: calc(50% - 372px);
+    }
+  }
+
+  /* ── 라이트박스 모달 ── */
+  .lb {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(8, 9, 10, 0.95);
+  }
+
+  .lb[hidden] { display: none; }
+
+  .lb-scroll {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0;
+    cursor: zoom-in;
+  }
+
+  .lb-scroll img {
+    display: block;
+    max-width: 100vw;
+    max-height: 100vh;
+    width: auto;
+    height: auto;
+    margin: auto;
+    cursor: zoom-in;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .lb-scroll.zoomed {
+    cursor: zoom-out;
+  }
+
+  .lb-scroll.zoomed img {
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
+  }
+
+  .lb-close {
+    position: absolute;
+    top: calc(12px + env(safe-area-inset-top));
+    right: 12px;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(20, 22, 25, 0.72);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .lb-close svg { display: block; }
+
+  .lb-close:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, 0.65);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- 우측 하단 고정 문의 배지: 탭하면 직접연결 · 방문예약 메뉴가 펼쳐짐 -->
+<div class="fab-inquiry-backdrop" id="fabBackdrop" aria-hidden="true"></div>
+<div class="fab-inquiry-wrap" id="fabInquiry">
+  <div class="fab-inquiry-menu" id="fabInquiryMenu" aria-label="문의 방법">
+    <a class="fab-pill fab-pill-call" href="tel:010-5806-9906" aria-label="직접연결 전화 010-5806-9906">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
+      </svg>
+      <span>직접연결</span>
+    </a>
+    <a class="fab-pill fab-pill-visit" href="https://docs.google.com/forms/d/e/1FAIpQLSf8-YLGOC4yTrGqMaqp_aWNIJHlM1EJbhrr8i6ZYgxnQEd26A/viewform" target="_blank" rel="noopener" aria-label="방문예약 신청">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="16" rx="2.5"/>
+        <path d="M3 10h18M8 3v4M16 3v4"/>
+        <path d="M9 15.2l2 2 4-4.2"/>
+      </svg>
+      <span>방문예약</span>
+    </a>
+  </div>
+  <button class="fab-inquiry" id="fabInquiryBtn" type="button" aria-label="문의 메뉴 열기" aria-haspopup="true" aria-expanded="false" aria-controls="fabInquiryMenu">문의</button>
+</div>
+
+<main>
+  <img class="zoomable" src="assets/hero.jpg" width="1200" height="675" alt="" fetchpriority="high" decoding="async">
+  <img class="zoomable" src="assets/01_summary.jpg" width="1300" height="835" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/02_transit.jpg" width="1600" height="1152" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/03_location.jpg" width="1401" height="966" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/04_siteplan.jpg" width="1401" height="966" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/05_dongho_res.jpg" width="1401" height="889" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/06_dongho_ot.jpg" width="1401" height="957" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/07_comm_res.jpg" width="1401" height="966" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/08_comm_ot.jpg" width="1401" height="966" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/09_59a.jpg" width="1301" height="792" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/10_59b.jpg" width="1301" height="732" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/11_84a.jpg" width="1301" height="755" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/12_84b.jpg" width="1301" height="823" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/13_92a.jpg" width="1301" height="750" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/14_92b.jpg" width="1301" height="753" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/15_living.jpg" width="1200" height="675" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/16_kitchen.jpg" width="1200" height="675" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/17_room1.jpg" width="1200" height="675" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/18_dress.jpg" width="1200" height="675" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/19_bath.jpg" width="1200" height="675" alt="" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/20_video_open.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+</main>
+
+<!-- 라이트박스 모달 -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+  <div class="lb-scroll" id="lbScroll"></div>
+  <button class="lb-close" id="lbClose" type="button" aria-label="닫기">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lb');
+  var lbScroll = document.getElementById('lbScroll');
+  var lbClose = document.getElementById('lbClose');
+  var lbImg = null;
+
+  function openLightbox(src) {
+    lbImg = document.createElement('img');
+    lbImg.alt = '';
+    lbImg.draggable = false;
+    lbImg.addEventListener('click', function (e) {
+      /* 라이트박스 이미지 탭: 화면 맞춤 ↔ 원본 크기 확대 토글 */
+      e.stopPropagation();
+      lbScroll.classList.toggle('zoomed');
+      if (!lbScroll.classList.contains('zoomed')) {
+        lbScroll.scrollTop = 0;
+        lbScroll.scrollLeft = 0;
+      }
+    });
+    lbImg.src = src;
+    lbScroll.appendChild(lbImg);
+    lbScroll.classList.remove('zoomed');
+    lb.hidden = false;
+    lbScroll.scrollTop = 0;
+    lbScroll.scrollLeft = 0;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lb.hidden = true;
+    if (lbImg && lbImg.parentNode) lbImg.parentNode.removeChild(lbImg);
+    lbImg = null;
+    lbScroll.classList.remove('zoomed');
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+  }
+
+  var zoomables = document.querySelectorAll('img.zoomable');
+  for (var i = 0; i < zoomables.length; i++) {
+    zoomables[i].addEventListener('click', function () {
+      openLightbox(this.currentSrc || this.src);
+    });
+  }
+
+  lbClose.addEventListener('click', function (e) {
+    e.stopPropagation();
+    closeLightbox();
+  });
+
+  lbScroll.addEventListener('click', function (e) {
+    if (e.target === lbScroll) closeLightbox();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !lb.hidden) closeLightbox();
+  });
+
+  /* 문의 배지: 탭하면 직접연결 · 방문예약 펼침, 재탭 · 바깥 클릭 · Esc로 닫힘 */
+  var fabWrap = document.getElementById('fabInquiry');
+  var fabBtn = document.getElementById('fabInquiryBtn');
+  var fabBackdrop = document.getElementById('fabBackdrop');
+  var fabPills = fabWrap.querySelectorAll('.fab-pill');
+
+  function setInquiryOpen(open) {
+    fabWrap.classList.toggle('open', open);
+    fabBackdrop.classList.toggle('show', open);
+    fabBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    fabBtn.setAttribute('aria-label', open ? '문의 메뉴 닫기' : '문의 메뉴 열기');
+  }
+
+  fabBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setInquiryOpen(!fabWrap.classList.contains('open'));
+  });
+
+  fabBackdrop.addEventListener('click', function () {
+    setInquiryOpen(false);
+  });
+
+  for (var j = 0; j < fabPills.length; j++) {
+    fabPills[j].addEventListener('click', function () {
+      setInquiryOpen(false);
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && fabWrap.classList.contains('open')) setInquiryOpen(false);
+  });
+})();
+</script>
+</body>
+</html>
