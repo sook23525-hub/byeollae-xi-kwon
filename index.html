@@ -21,6 +21,10 @@
 <meta name="twitter:title" content="별내자이 더 스타 이그제큐티브">
 <meta name="twitter:description" content="분양문의 010-5806-9906">
 <meta name="twitter:image" content="https://sook23525-hub.github.io/byeollae-xi-kwon/assets/hero.jpg">
+<meta property="og:image:secure_url" content="https://sook23525-hub.github.io/byeollae-xi-kwon/assets/hero.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<link rel="image_src" href="https://sook23525-hub.github.io/byeollae-xi-kwon/assets/hero.jpg">
+<link rel="apple-touch-icon" href="https://sook23525-hub.github.io/byeollae-xi-kwon/assets/hero.jpg">
 <style>
   :root {
     --ink: #1A1D21;
@@ -120,10 +124,62 @@
     outline-offset: 2px;
   }
 
+  /* ── 우측 하단 고정 '저장' (연락처 vCard 저장) 버튼: 빨간 '전화' 버튼 바로 위 중앙 정렬 ── */
+  .fab-save {
+    position: fixed;
+    right: 21px; /* 전화(64px, right 16px)와 중심선 정렬: 16 + (64-54)/2 */
+    bottom: calc(96px + env(safe-area-inset-bottom)); /* 전화 top(20+64) + 간격 12px */
+    z-index: 999;
+    width: 54px;
+    height: 54px;
+    padding: 0;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #2E333B 0%, #22262C 55%, #1A1D21 100%);
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+    color: #FFFFFF;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    line-height: 1;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .fab-save svg {
+    display: block;
+    flex: none;
+  }
+
+  .fab-save span {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .fab-save:active {
+    transform: scale(0.93);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  }
+
+  .fab-save:focus-visible {
+    outline: 3px solid rgba(34, 38, 44, 0.45);
+    outline-offset: 2px;
+  }
+
   /* 데스크톱: 600px 컬럼 바로 바깥 우측 가장자리에 붙임 */
   @media (min-width: 780px) {
     .fab-call {
       right: calc(50% - 372px);
+    }
+
+    .fab-save {
+      right: calc(50% - 367px); /* 전화 중심선(50% - 340px)과 동일: 372 - (64-54)/2 */
     }
   }
 
@@ -200,6 +256,14 @@
 </head>
 <body>
 
+<!-- 우측 하단 '전화' 버튼 바로 위 '저장' 버튼: 누르면 연락처(vCard) 파일 저장 -->
+<a class="fab-save" href="contact.vcf" download="별내자이_권오경팀장.vcf" type="text/vcard" aria-label="연락처 저장">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+  </svg>
+  <span>저장</span>
+</a>
+
 <!-- 우측 하단 고정 '전화' 직접연결 버튼: 누르면 곧바로 010-5806-9906 전화 연결 -->
 <a class="fab-call" href="tel:010-5806-9906" aria-label="권오경 팀장 직접 전화 연결 010-5806-9906">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -210,6 +274,8 @@
 
 <main>
   <img class="zoomable" src="assets/hero.jpg" width="1200" height="675" alt="" fetchpriority="high" decoding="async">
+  <img class="zoomable" src="assets/00_key_summary.jpg" width="1560" height="732" alt="핵심 요약" loading="lazy" decoding="async">
+  <img class="zoomable" src="assets/00_special_price.jpg" width="1560" height="732" alt="특별파격분양" loading="lazy" decoding="async">
   <img class="zoomable" src="assets/01_summary.jpg" width="1300" height="835" alt="" loading="lazy" decoding="async">
   <img class="zoomable" src="assets/02_transit.jpg" width="1600" height="1152" alt="" loading="lazy" decoding="async">
   <img class="zoomable" src="assets/03_location.jpg" width="1401" height="966" alt="" loading="lazy" decoding="async">
